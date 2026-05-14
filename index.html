@@ -49,7 +49,7 @@ nav.scrolled{padding:8px 28px;background:rgba(253,246,238,0.98);box-shadow:0 2px
 .mobile-close{position:absolute;top:20px;right:24px;font-size:1.8rem;background:none;border:none;color:var(--deep);cursor:pointer;line-height:1;}
 
 /* ── HERO ── */
-#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:70px;}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:20px;}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(232,80,122,0.22),transparent 60%),radial-gradient(ellipse 60% 80% at 20% 70%,rgba(179,136,212,0.25),transparent 55%),radial-gradient(ellipse 50% 50% at 50% 10%,rgba(247,200,115,0.2),transparent 50%),linear-gradient(160deg,#fff5f0,#fdeef8,#eef8fd);}
 .blob{position:absolute;border-radius:50%;filter:blur(40px);animation:floatBlob 8s ease-in-out infinite;pointer-events:none;}
 .blob-1{width:300px;height:300px;background:rgba(232,80,122,0.22);top:10%;right:5%;}
@@ -71,12 +71,12 @@ nav.scrolled{padding:8px 28px;background:rgba(253,246,238,0.98);box-shadow:0 2px
 .btn-secondary{background:transparent;color:var(--deep);text-decoration:none;padding:14px 32px;border-radius:100px;font-size:0.88rem;font-weight:500;border:1.5px solid rgba(26,10,46,0.25);transition:all 0.3s;display:inline-block;}
 .btn-secondary:hover{border-color:var(--rose);color:var(--rose);}
 .hero-chips{position:absolute;inset:0;pointer-events:none;}
-.chip{position:absolute;padding:8px 16px;border-radius:100px;font-size:0.7rem;font-weight:500;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.5);box-shadow:0 6px 24px rgba(0,0,0,0.08);animation:chipFloat 6s ease-in-out infinite;}
-.chip-1{top:28%;left:2%;background:rgba(232,80,122,0.15);color:var(--rose);}
-.chip-2{top:36%;right:1%;background:rgba(179,136,212,0.15);color:#7c4fa0;animation-delay:1s;}
-.chip-3{bottom:24%;left:2%;background:rgba(62,207,207,0.15);color:#199999;animation-delay:2s;}
-.chip-4{bottom:30%;right:1%;background:rgba(244,162,97,0.15);color:#c2612b;animation-delay:1.5s;}
-.chip-5{top:55%;left:1%;background:rgba(247,200,115,0.2);color:#b08020;animation-delay:0.7s;}
+.chip{position:absolute;padding:10px 20px;border-radius:100px;font-size:0.88rem;font-weight:600;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.5);box-shadow:0 6px 24px rgba(0,0,0,0.08);animation:chipFloat 6s ease-in-out infinite;}
+.chip-1{top:22%;left:2%;background:rgba(232,80,122,0.15);color:var(--rose);}
+.chip-2{top:38%;right:1%;background:rgba(179,136,212,0.15);color:#7c4fa0;animation-delay:1s;}
+.chip-3{bottom:28%;left:2%;background:rgba(62,207,207,0.15);color:#199999;animation-delay:2s;}
+.chip-4{bottom:18%;right:1%;background:rgba(244,162,97,0.15);color:#c2612b;animation-delay:1.5s;}
+.chip-5{top:58%;left:1%;background:rgba(247,200,115,0.2);color:#b08020;animation-delay:0.7s;}
 @keyframes chipFloat{0%,100%{transform:translateY(0) rotate(-1deg);}50%{transform:translateY(-12px) rotate(1deg);}}
 .logo-watermark{position:absolute;bottom:30px;right:30px;width:80px;height:80px;object-fit:contain;opacity:0.08;pointer-events:none;z-index:1;mix-blend-mode:normal;background:transparent;}
 
@@ -85,8 +85,8 @@ section{padding:80px 0;}
 .section-inner{max-width:1100px;margin:0 auto;padding:0 40px;}
 .section-label{font-size:0.78rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--rose);margin-bottom:12px;display:flex;align-items:center;gap:10px;font-weight:800;font-family:"Nunito",sans-serif;opacity:1;}
 .section-label::after{content:"";flex:1;max-width:50px;height:2px;background:var(--rose);opacity:0.8;border-radius:2px;}
-.section-title{font-family:"DM Serif Display",serif;font-size:clamp(1.7rem,4vw,2.8rem);font-weight:700;line-height:1.15;color:var(--deep);margin-bottom:16px;}
-.section-title em{font-style:italic;background:linear-gradient(135deg,var(--rose),var(--lavender));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-title{font-family:"DM Serif Display",serif;font-size:clamp(1.7rem,4vw,2.8rem);font-weight:700;line-height:1.15;color:#1a0a2e;margin-bottom:16px;}
+.section-title em{font-style:italic;background:linear-gradient(135deg,#c8234d,#7c3fa0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 
 /* ── GALLERY STRIP ── */
 #gallery-strip{
@@ -187,6 +187,9 @@ section{padding:80px 0;}
 #products{background:var(--deep);color:white;position:relative;overflow:hidden;}
 #products::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(232,80,122,0.15),transparent),radial-gradient(ellipse 50% 60% at 80% 30%,rgba(179,136,212,0.15),transparent);pointer-events:none;}
 #products .section-title{color:white;}
+/* Our Collection section shares id="products" but has light bg — override */
+section#products[style*="fff5f0"] .section-title,
+section#products[style*="light"] .section-title{color:#1a0a2e !important;}
 #products .section-label{color:var(--gold);}
 #products .section-label::after{background:var(--gold);}
 .products-sub{color:rgba(255,255,255,0.6);font-size:0.95rem;margin-bottom:44px;max-width:520px;line-height:1.7;}
@@ -705,7 +708,50 @@ details[open] .faq-q::after{content:"﹣";}
 .float-wa:hover .float-wa-tooltip{opacity:1;}
 @media(max-width:480px){.float-btns{bottom:18px;right:14px;}.float-wa{width:50px;height:50px;font-size:1.4rem;}.float-top,.float-nav-btn{width:38px;height:38px;}.float-nav-menu{min-width:170px;}}
 
-/* ── GLOBAL MOBILE FIXES ── */
+/* ── HEADING COLOR FIX – ensure dark text on light backgrounds ── */
+#story .section-title,
+#story h2,
+#story h3,
+#products.light-bg .section-title,
+#gallery .section-title,
+#gallery h2,
+#why .section-title,
+#why h2,
+#why-card h3,
+.why-card h3,
+#shop .section-title,
+#shop h2,
+#shop h3,
+#contact .section-title,
+#contact h2,
+#order-form .section-title,
+#order-form h2,
+#media .section-title,
+#media h2,
+.media-card-title,
+#blog .section-title,
+#blog h2,
+#blog h3,
+#faq .section-title,
+#faq h2,
+.faq-q,
+.collection-cat-title,
+.shop-info-card h3{
+  color: var(--deep) !important;
+}
+/* section-label on light sections stays rose (already correct) */
+#story .section-label,
+#gallery .section-label,
+#why .section-label,
+#shop .section-label,
+#contact .section-label,
+#order-form .section-label,
+#media .section-label,
+#blog .section-label,
+#faq .section-label{
+  color: var(--rose) !important;
+}
+
 @media(max-width:768px){
   .section-inner{padding:0 16px !important;}
   .hero-content{padding:0 16px !important;}
@@ -816,6 +862,22 @@ details[open] .faq-q::after{content:"﹣";}
   </button>
 </nav>
 
+<!-- SCROLLING STRIP (TOP) -->
+<div id="gallery-strip" style="margin-top:62px;">
+  <div class="strip-wrapper">
+    <div class="strip-track" id="stripTrack">
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-1.jpg" alt="Geode resin art Karachi Pakistan by Mehreen Saleem" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-2.jpg" alt="Handmade resin pour art Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-3.jpg" alt="Flower preservation resin art Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-4.jpg" alt="Custom resin wall clock Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-5.jpg" alt="Resin wall art Pakistan by Mehreen Saleem" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-6.jpg" alt="Handmade resin coasters Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-7.jpg" alt="Custom resin keychain Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
+      <div class="strip-item"><img class="strip-img" src="images/strip/strip-8.jpg" alt="Best resin art Pakistan by Mehreen Saleem" loading="lazy" onclick="openLightbox(this.src)"/></div>
+    </div>
+  </div>
+</div>
+
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
@@ -843,22 +905,6 @@ details[open] .faq-q::after{content:"﹣";}
   </div>
   <img class="logo-watermark" src="logo.png" alt="Mehreen Saleem Resin Art Pakistan"/>
 </section>
-
-<!-- SCROLLING STRIP -->
-<div id="gallery-strip">
-  <div class="strip-wrapper">
-    <div class="strip-track" id="stripTrack">
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-1.jpg" alt="Geode resin art Karachi Pakistan by Mehreen Saleem" loading="lazy" onclick="openLightbox(this.src)"/></div>
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-2.jpg" alt="Handmade resin pour art Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-3.jpg" alt="Flower preservation resin art Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-4.jpg" alt="Custom resin wall clock Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-5.jpg" alt="Resin wall art Pakistan by Mehreen Saleem" loading="lazy" onclick="openLightbox(this.src)"/></div>
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-6.jpg" alt="Handmade resin coasters Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-7.jpg" alt="Custom resin keychain Pakistan" loading="lazy" onclick="openLightbox(this.src)"/></div>
-      <div class="strip-item"><img class="strip-img" src="images/strip/strip-8.jpg" alt="Best resin art Pakistan by Mehreen Saleem" loading="lazy" onclick="openLightbox(this.src)"/></div>
-    </div>
-  </div>
-</div>
 
 <!-- STORY -->
 <section id="story">
@@ -896,8 +942,8 @@ details[open] .faq-q::after{content:"﹣";}
 <section id="products" style="background:linear-gradient(160deg,#fff5f0,#fdeef8 50%,#eef8fd);padding:80px 0;">
   <div class="section-inner">
     <div style="text-align:center;margin-bottom:48px;" class="reveal">
-      <div class="section-label" style="justify-content:center;">What We Make</div>
-      <h2 class="section-title">Our <em>Collection</em></h2>
+      <div class="section-label" style="justify-content:center;color:#c8234d;">What We Make</div>
+      <h2 class="section-title" style="color:#1a0a2e;">Our <em>Collection</em></h2>
       <p style="color:#6b5b7a;font-size:1rem;line-height:1.8;max-width:580px;margin:0 auto;font-family:'Nunito',sans-serif;">Handmade resin art in Pakistan — every piece made to order by Mehreen Saleem. Fully customizable in color, size &amp; design.</p>
     </div>
 
